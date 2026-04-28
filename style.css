@@ -1,0 +1,385 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+:root{
+    --font-global-color: white;
+    --font-golden-color: rgb(255, 187, 0);
+    --font-biggest: 5rem;
+    --font-lower-biggest: 3rem;
+    --font-lower-lower-biggest: 1.5rem;
+    --font-lower-3-biggest: 1.2rem;
+}
+
+/*here i define the body with a width of all the page and the same with the height*/
+body{
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: black;
+    color: var(--font-global-color);
+    overflow-x: hidden;
+}
+
+/*this is the header that will take all the width of body*/
+header{
+    width: 100%;
+    height: 100px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 0 10px;
+    justify-content: space-between;
+    position: relative;
+}
+
+/*this is the logo edition*/
+header .logo{
+    width: auto;
+    height: 85px;
+}
+
+/*the image of logo container is getting all the father's size*/
+header .logo img{
+    width: 100%;
+    height: 100%;
+
+}
+
+/*burger-menu container*/
+header .burger-menu{
+    height: 70px;
+    width: auto;
+}
+
+header .burger-menu img{
+    width: 100%;
+    height: 100%;
+}
+
+/*navbar that is supposed to be hidden*/
+.navbar{
+    display: none;
+    width: 100%;
+    height: 100px;
+    padding: 10px;
+    position: absolute;
+    top: 80px;
+    left: 0;
+    background-color: black;
+}
+
+/*this class will be used to toggle classes in JS*/
+.navbar-opened{
+    display: block;
+}
+
+.navbar-desktop{
+    display: none;
+}
+
+.navbar ul {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-evenly;
+    list-style: none;
+}
+
+.navbar ul li a{
+    width: 100px;
+    padding: 5px;
+    display: grid;
+    place-content: center;
+    border: 2px solid var(--font-global-color);
+    border-radius: 50px;
+    color: var(--font-global-color);
+    text-decoration: none;
+    
+}
+
+.navbar ul li a:hover{
+    color: black;
+    background-color: var(--font-global-color);
+    transition: 0.5s ease-in-out;
+}
+
+.navbar ul li a{
+    color: var(--font-global-color);
+    text-decoration: none;
+}
+
+main{
+    width: 100%;
+    flex: 1;
+}
+
+/*global configuration of sections*/
+section{
+    width: 100%;
+    height: 600px;
+}
+
+#hero{
+    height: 1000px;
+    background-image: url(./assets/ledzeppelincover.jpg);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    display: grid;
+    place-items: center;
+}
+
+.hero div{
+    width: 70%;
+    height: 70%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero div h2, .hero div p{
+    text-align: center;
+}
+
+.hero div h2{
+    font-size: var(--font-biggest);
+}
+
+.hero div p{
+    font-size: var(--font-lower-biggest);
+}
+
+.hero div p span{
+    color: var(--font-golden-color);
+    font-weight: bolder;
+}
+
+.about-us{
+    position:relative;
+    display: flex;
+    padding: 30px;
+    align-items: center;
+    justify-content: center;
+}
+
+.about-us-paragraph{
+    max-width: 800px;
+    display: flex;
+    padding: 30px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    z-index: 1;
+}
+
+.about-us div h2, .about-us div p{
+    text-align: center;
+}
+
+.about-us div h2{
+    font-size: var(--font-lower-biggest);
+}
+.about-us div p{
+    font-size: var(--font-lower-lower-biggest);
+}
+
+.about-us figure{
+    height: auto;
+    width: 100%;
+    position: absolute;
+    left: 0;
+    top: calc(50%-150px);
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    z-index: -1;
+    animation: scroll 10s ease-in-out infinite;
+    filter: blur(1px);
+    opacity: 0.4;
+
+}
+
+.about-us figure img{
+    width: 400px;
+    height: 400px;
+
+}
+
+@keyframes scroll {
+    0% { 
+        transform: translateX(0); 
+    }
+    50% { 
+        transform: translateX(-100px); 
+    }
+    100% { 
+        transform: translateX(0); 
+    }
+}
+
+.events{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+}
+
+.events h2{
+    font-size: var(--font-lower-biggest);
+}
+
+.events table{
+    border-collapse: collapse;
+    width: 80%;
+
+}
+
+
+.events table thead tr{
+    background-color: var(--font-global-color);
+    color: black;
+    font-size: var(--font-lower-lower-biggest);
+    height: 50px;
+}
+
+.events table tbody tr{
+    text-align: center;
+    font-size: var(--font-lower-3-biggest);
+    height: 50px;
+}
+
+.events table tbody tr:hover{
+    background-color: var(--font-golden-color);
+    color: black;
+    transition: 0.2s ease-in;
+}
+
+/*rebuilding the size of gallery container*/
+#gallery{
+    height: auto;
+    padding: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+}
+
+.gallery h2{
+    font-size: var(--font-lower-biggest);
+}
+
+.gallery figure{
+    width: 100%;
+    height: 80%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(6, 1fr);
+    gap: 80px;
+
+    /*in desktop has to be 4 columns*/
+
+}
+
+.gallery figure img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 12px;
+}
+
+footer{
+    width: 100%;
+    height: 500px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    gap: 20px;
+}
+
+footer p{
+    font-size: var(--font-lower-lower-biggest);
+}
+
+footer .icon-socials{
+    width: auto;
+    height: auto;
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+
+footer .icon-socials img{
+    width: 50px;
+    height: 50px;
+}
+
+footer .other-logo{
+    width: 200px;
+    height: 80px;
+}
+
+footer .other-logo img{
+    width: 100%;
+    height: 100%;
+}
+
+/*this will happen when the screen is bigger than 1024px*/
+@media (min-width: 1024px){
+
+    .gallery figure{
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: repeat(3, 1fr);
+    }
+
+    .burger-menu{
+        display: none;
+    }
+
+    .navbar-desktop{
+        display: block;
+        min-width: 35%;
+        height: 100%;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-evenly;
+        list-style: none;
+    }
+
+    .navbar-desktop li a{
+        width: 100px;
+        padding: 5px;
+        display: grid;
+        place-content: center;
+        border: 2px solid var(--font-global-color);
+        border-radius: 50px;
+        
+    }
+
+    .navbar-desktop li a:hover{
+        color: black;
+        background-color: var(--font-global-color);
+        transition: 0.5s ease-in-out;
+    }
+
+    .navbar-desktop li a{
+        color: var(--font-global-color);
+        text-decoration: none;
+    }
+}
+
+
+
